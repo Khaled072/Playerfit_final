@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 
 # Pandas lets us read and work with the CSV data
 import pandas as pd
-
+import os
 import numpy as np
 from sklearn.impute import SimpleImputer
 
@@ -393,6 +393,15 @@ if silhouette is not None:
 
     ax.legend()
     fig.tight_layout()
+
+    results_folder = os.path.join(os.getcwd(), "results")
+    os.makedirs(results_folder, exist_ok=True)
+
+    fig.savefig(
+        os.path.join(results_folder, "gmm_silhouette_analysis.png"),
+        dpi=300,
+        bbox_inches="tight"
+    )
 
     plt.show()
 #End: Silhouette score

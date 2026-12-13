@@ -10,7 +10,7 @@ from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 
 currentDirectory = Path.cwd()
-plotsFolder = Path.cwd() / "Plots"
+plotsFolder = Path.cwd() / "results"
 plotsFolder.mkdir(parents=True, exist_ok=True)
 
 INPUT_FILE = "data/players_combined_corrected.csv"

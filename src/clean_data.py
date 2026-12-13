@@ -27,7 +27,7 @@ OUTPUT_FILE = (
 
 DUPLICATE_REPORT = (
     PROJECT_ROOT
-    / "result"
+    / "results"
     / "transfer_duplicates.csv"
 )
 

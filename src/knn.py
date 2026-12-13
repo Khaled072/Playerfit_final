@@ -9,9 +9,9 @@ from sklearn.neighbors import NearestNeighbors
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 
-currentDirectory = Path.cwd()
-plotsFolder = Path.cwd() / "results"
-plotsFolder.mkdir(parents=True, exist_ok=True)
+currentDirectory = os.getcwd()
+plotsFolder = os.path.join(currentDirectory, "results")
+os.makedirs(plotsFolder, exist_ok=True)
 
 INPUT_FILE = "data/players_combined_corrected.csv"
 
@@ -756,17 +756,20 @@ def evaluate_position_agreement():
     # STEP 7 — SAVE THE RESULTS TABLE
     # ============================================================
 
-    outputFolder = currentDirectory / "evaluation_outputs"
-    outputFolder.mkdir(parents=True, exist_ok=True)
+    outputFolder = os.path.join(currentDirectory, "evaluation_outputs")
+    os.makedirs(outputFolder, exist_ok=True)
 
-    results_df.to_csv(outputFolder / "position_agreement_descendingK.csv", index=False)
+    results_df.to_csv(
+        os.path.join(outputFolder, "position_agreement_descendingK.csv"),
+        index=False
+    )
 
     # ============================================================
     # STEP 8 — PLOT THE RESULTS
     # ============================================================
 
-    plotsFolder = currentDirectory / "Plots"
-    plotsFolder.mkdir(parents=True, exist_ok=True)
+    plotsFolder = os.path.join(currentDirectory, "results")
+    os.makedirs(plotsFolder, exist_ok=True)
 
     plot.figure(figsize=(8, 5))
     plot.plot(
@@ -781,7 +784,9 @@ def evaluate_position_agreement():
     plot.grid(alpha=0.3)
     plot.tight_layout()
 
-    plot.savefig(plotsFolder / "knn_position_agreement_descendingK.png", dpi=160)
+    plot.savefig(
+    os.path.join("results", "knn_position_agreement_descendingK.png"),
+    dpi=160)
 
     plot.show()
 

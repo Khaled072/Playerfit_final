@@ -2,6 +2,7 @@ from pathlib import Path
 
 import joblib
 import numpy as np
+import pandas as pd
 
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
@@ -138,6 +139,19 @@ def main():
     print(X_scaled.max())
 
     print(f"\nSaved to: {OUTPUT_FILE}")
+    
+    # Save the normalized features as a CSV
+    CSV_FILE = PROJECT_ROOT / "results" / "normalized_features.csv"
+    CSV_FILE.parent.mkdir(parents=True, exist_ok=True)
+
+    normalized_df = pd.DataFrame(
+        X_scaled,
+        columns=feature_columns
+    )
+
+    normalized_df.to_csv(CSV_FILE, index=False)
+
+    print(f"Saved CSV to: {CSV_FILE}")
 
 
 if __name__ == "__main__":
